@@ -9,8 +9,8 @@ startup
 
 	vars.Targets = new Dictionary<string, SigScanTarget>
 	{
-		{ "variableNames1", new SigScanTarget(3, "48 ?? ?? ?? ?? ?? ?? 48 89 C2 E8 ?? ?? ?? ?? 89 06 48 8B 44 24 ?? 48 31 E0") },
-		{ "variableNames2", new SigScanTarget(12, "48 89 F9 ?? ?? 48 83 C0 ?? 48 ?? ?? ?? ?? ?? ?? 48 89 C2") },
+		{ "variableNames1", new SigScanTarget(8, "56 48 83 EC ?? 48 8D 35 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 89 F1 E8 ?? ?? ?? ?? 89") },
+		{ "variableNames2", new SigScanTarget(3, "48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 89 35 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 89 F2") },
 		{ "globalData1", new SigScanTarget(3, "48 89 3D ?? ?? ?? ?? 48 85 C9 74 ?? E8 ?? ?? ?? ?? 48 8B 35 ?? ?? ?? ?? 48 8D 15") },
 		{ "globalData2", new SigScanTarget(3, "48 8B 05 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 8D 0D ?? ?? ?? ?? E9") },
 		{ "roomNumber1", new SigScanTarget(10, "48 ?? ?? ?? ?? 8B 41 ?? 89 05 ?? ?? ?? ?? C3 B8 FF FF FF FF 89") },
@@ -28,7 +28,7 @@ startup
 init
 {
 	// Proof of Concept for a GameMaker GMRT auto splitter.
-	// Tested on GMRT/GMRT VM 0.20.0 beta (16-Jun-2026), Windows only.
+	// Tested on GMRT/GMRT VM 0.23.167 beta (09-Dec-2026), Windows only.
 	// Resolves global GameMaker variable names to data addresses. Finds the current room name.
 
 	var variables = new List<KeyValuePair<string, string>>
@@ -158,10 +158,10 @@ init
 
 							case "string":
 							{
-								IntPtr stringAddress = (IntPtr)(valueUL >> 16) + 0x18;
+								IntPtr stringAddress = (IntPtr)(valueUL >> 16) + 0x28;
 								string stringAddr = "0x" + stringAddress.ToString("X");
 								string value = game.ReadString(stringAddress, 256); // string()
-								vars.Log(name + ": [" + addr + "] + 0x18 = " + stringAddr + " = \"" + value + "\"");
+								vars.Log(name + ": [" + addr + "] + 0x28 = " + stringAddr + " = \"" + value + "\"");
 								break;
 							}
 						}
@@ -201,4 +201,4 @@ shutdown
 	vars.CancelSource.Cancel();
 }
 
-// v0.0.9 22-Jun-2026 https://github.com/neesi/autosplitters/tree/main/GMRT
+// v0.1.0 10-Dec-2026 https://github.com/neesi/autosplitters/tree/main/GMRT
